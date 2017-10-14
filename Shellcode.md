@@ -21,7 +21,7 @@ main:
 
 ## Pwntools
 
-Pwntools allows you to create shellcode manually and also provides some commonly used functions like `sh` or `read`.
+Pwntools allows you to create shellcode manually and also provides some commonly used functions like `sh` or `read` in the `shellcraft` module.
 
 First, set the context:
 `context(arch='amd64', os='linux')`
@@ -33,10 +33,8 @@ shellcode += shellcraft.mov("r10", "rax")
 shellcode += shellcraft.read('rax', 'rsp', 48) # fd, buf, numBytes
 ```
 
-
-
+### Debugging
 To debug your shellcode, you can write it to an executable or attach a gdb process to it in pwntools.
-
 
 ```python
 ELF.from_bytes(shellcode).save("./shellcode")
