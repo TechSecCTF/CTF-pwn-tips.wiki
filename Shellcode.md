@@ -33,6 +33,15 @@ shellcode += shellcraft.mov("r10", "rax")
 shellcode += shellcraft.read('rax', 'rsp', 48) # fd, buf, numBytes
 ```
 
+Run the shellcode with
+```
+p = run_shellcode(bytes)
+```
+or
+```
+p = run_assembly('mov ebx, 3; mov eax, SYS_exit; int 0x80;')
+```
+
 ### Debugging
 To debug your shellcode, you can write it to an executable or attach a gdb process to it in pwntools.
 
