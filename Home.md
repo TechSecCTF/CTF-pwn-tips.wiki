@@ -560,7 +560,7 @@ If a heap problem, point `voltron` memory view at the heap, so you can see how i
 
 To attach gdb,
 
-```
+```python
 gdb.attach(process, '''
 set disassembly-flavor intel
 set height 0
