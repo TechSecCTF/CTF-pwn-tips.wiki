@@ -1,5 +1,3 @@
-# Shared Libraries
-
 Most binaries use shared libraries rather than static libraries: what this means is that the library is linked-in at load-time rather than at compile-time. ("Dynamic-linking vs. static linking"). 
 
 ## Detecting dynamic linking
