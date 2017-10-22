@@ -1,6 +1,6 @@
 Back in the mid 90's, when Aleph One first published "Smashing the Stack for Fun and Profit", binary exploitation was pretty easy. (This is of course neglecting the fact that the knowledge of how to actually do it wasn't as widespread or refined as it is now). You could pretty much disassemble any executable, find a `gets` or a `strcpy` without a bounds check and get root via shellcode. But, as is always the case in this field of ours, defensive measures were eventually developed and implemented. Modern binary exploitation is comparatively more difficult. This page will go through some of the more common defense measures and talk about how to get around them.
 
-## Detecting defenses (`checksec`)
+## Detecting defenses w/ `checksec`
 
 The right way to check for defenses on a binary is to use [checksec.sh](http://www.trapkit.de/tools/checksec.html), a nifty little shell script that tells you everything. `checksec` now comes installed with `pwntools` so you should be able to use it immediately by just typing `checksec <binary>`.
 
