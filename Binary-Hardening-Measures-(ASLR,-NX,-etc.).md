@@ -25,7 +25,11 @@ If you see a 0, then ASLR is turned off. If you see a 1 or a 2, then ASLR is on.
 
 ## NX (aka DEP)
 
-In a standard shellcode attack, you write assembly into a buffer on the stack and overwrite the return address with the address of the buffer so that the instruction pointer starts executing instructions off of the stack (remember, usually the instruction pointer is confined to the `.text` region of memory). An easy defense is to mark the stack as not executable (NX) so that if the instruction pointer is ever set to point to the stack, the processor will refuse to execute instructions and will just segfault. A less-discussed feature of NX is that it also allows you to set regions of memory as non-writable, so usually the stack is marked writable but not executable and the `.text` section is marked as executable but not writable. This is all implemented with some [page-table](https://en.wikipedia.org/wiki/Page_table) tomfoolery. Note that NX is referred to as "Data Execution Prevention" (DEP) on Windows.
+In a standard shellcode attack, you write assembly into a buffer on the stack and overwrite the return address with the address of the buffer so that the instruction pointer starts executing instructions off of the stack (remember, usually the instruction pointer is confined to the `.text` region of memory). 
+
+An easy defense is to mark the stack as not executable (NX) so that if the instruction pointer is ever set to point to the stack, the processor will refuse to execute instructions and will just segfault. A less-discussed feature of NX is that it also allows you to set regions of memory as non-writable, so usually the stack is marked writable but not executable and the `.text` section is marked as executable but not writable. 
+
+This is all implemented with some [page-table](https://en.wikipedia.org/wiki/Page_table) tomfoolery. Note that NX is referred to as "Data Execution Prevention" (DEP) on Windows.
 
 How do you get around NX? In a word, [ROP](https://en.wikipedia.org/wiki/Return-oriented_programming).
 
@@ -37,4 +41,4 @@ Most compilers turn on NX by default. In order to compile a binary with it off p
 
 ## RELRO
 
-# PIE
+## PIE
