@@ -1,0 +1,1 @@
+Most of this requires IDA Pro + Hex-Rays. 
