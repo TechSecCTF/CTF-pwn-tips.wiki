@@ -23,3 +23,20 @@ You might want to create the structures as follows:
 > classXX_vtable contains
 > * +++classXX-1_vtable
 > * +++classXX’s vptrs, if any
+
+In the Bat example, the Bird and Mammal vtables can be separated by a negative 'Offset to Top'. This Offset to Top component of the vtable allows us to easily identify vtable groups. A group will consist of those consecutive vtables that have decreasing values in the Offset to Top.
+
+### Constructors and Destructors
+
+To identify constructors in C++, note that they will:
+1. Invoke the parent class's constructors
+2. Initialize the vptr(s) to point to this type's vtable(s)
+3. Initialize the members of the object
+4. Run whatever other code is in the constructor
+
+The destructor performs essentially the opposite steps:
+
+1. Set the vptr(s) to point to this type's vtable(s)
+2. Run whatever other code is in the destructor
+3. Destroy the members of the object
+4. Invoke the parent class's destructor
