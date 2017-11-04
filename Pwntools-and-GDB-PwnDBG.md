@@ -27,7 +27,7 @@ else:
 
 * Set the log level with
 ```
-contex.log_level = debug
+contex.log_level = "debug"
 ```
 
 * To easily calculate offsets of strings that you input, use pwntools De Bruijn or Metasploit patterns in the [cyclic module](http://docs.pwntools.com/en/stable/util/cyclic.html?highlight=cyclic). Input the string, then use the `cyclic_*_find` functions to find the offset.  
