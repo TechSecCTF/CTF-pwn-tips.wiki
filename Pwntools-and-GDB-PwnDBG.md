@@ -15,13 +15,13 @@ c
 
 ```
 if len(sys.argv) > 1 and sys.argv[1] == 'remote':
-    p = remote("chall.pwnable.tw", 10000)
+    p = remote( , )
 else:
-    p = process("./start")
+    p = process( )
     if len(sys.argv) > 1 and sys.argv[1] == 'gdb':
         gdb.attach(p, """
               set disassembly-flavor intel
-               b _start
+               b main
                """)
 ```
 
