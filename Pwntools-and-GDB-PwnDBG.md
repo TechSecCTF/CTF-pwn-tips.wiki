@@ -11,6 +11,20 @@ c
 ''')
 ```
 
+* You'll want command line flags for remote and gdb usage.
+
+```
+if len(sys.argv) > 1 and sys.argv[1] == 'remote':
+    p = remote("chall.pwnable.tw", 10000)
+else:
+    p = process("./start")
+    if len(sys.argv) > 1 and sys.argv[1] == 'gdb':
+        gdb.attach(p, """
+              set disassembly-flavor intel
+               b _start
+               """)
+```
+
 * Set the log level with
 ```
 contex.log_level = debug
