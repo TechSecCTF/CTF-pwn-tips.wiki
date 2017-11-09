@@ -76,6 +76,14 @@ from pwn import *
 libc = ELF('libc.so')
 system_off = libc.symbols['system']
 ```
+Once you know libc's base address, you can set it in pwntools and then reference specific symbols:
+
+```
+elf = ELF('./my_binary')
+libc = elf.libc
+libc.address = printf_addr - libc.symbols.printf
+system_addr = libc.symbols.system
+```
 
 ## Find '/bin/sh' or 'sh' in library
 
