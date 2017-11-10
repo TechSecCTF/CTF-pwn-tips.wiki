@@ -11,6 +11,11 @@ c
 ''')
 ```
 
+* You can control what kind of pane the gdb.attach opens, such as tmux: 
+```
+context.terminal = ['tmux', 'splitw', '-h']
+```
+
 * You'll want command line flags for remote and gdb usage.
 
 ```
