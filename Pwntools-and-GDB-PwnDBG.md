@@ -11,9 +11,28 @@ c
 ''')
 ```
 
+* You can control what kind of pane the gdb.attach opens, such as tmux: 
+```
+context.terminal = ['tmux', 'splitw', '-h']
+```
+
+* You'll want command line flags for remote and gdb usage.
+
+```
+if len(sys.argv) > 1 and sys.argv[1] == 'remote':
+    p = remote( , )
+else:
+    p = process( )
+    if len(sys.argv) > 1 and sys.argv[1] == 'gdb':
+        gdb.attach(p, """
+              set disassembly-flavor intel
+               b main
+               """)
+```
+
 * Set the log level with
 ```
-contex.log_level = debug
+contex.log_level = "debug"
 ```
 
 * To easily calculate offsets of strings that you input, use pwntools De Bruijn or Metasploit patterns in the [cyclic module](http://docs.pwntools.com/en/stable/util/cyclic.html?highlight=cyclic). Input the string, then use the `cyclic_*_find` functions to find the offset.  

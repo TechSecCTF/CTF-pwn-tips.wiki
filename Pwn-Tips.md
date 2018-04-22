@@ -19,6 +19,7 @@ CTF-pwn-tips
 * [Use printf to trigger malloc and free](#use-printf-to-trigger-malloc-and-free)
 * [Use execveat to open a shell](#use-execveat-to-open-a-shell)
 * [Finding libc address](#finding-libc-base-address)
+* [Debug segfault](#debug-segfault)
 
 ## Overflow
 
@@ -568,3 +569,7 @@ b *0x40104f
 c
 ''')
 ```
+
+### Debug Segfault
+
+`dmesg | tail`
