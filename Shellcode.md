@@ -19,6 +19,24 @@ section .text
 main:
 ```
 
+Here's a helper function that compiles shellcode using nasm and then copies out the shellcode:
+```
+def compile_shellcode(shellcode, filename):
+        fd = open(filename + ".s", "wb")
+        fd.write(shellcode)
+        fd.close()
+        ret = subprocess.call("sh -c 'nasm {0}.s -o {0}.o -f elf64; objcopy {0}.o -j .text {0} -O binary'".format(filename), shell=True)
+        if ret != 0:
+            print("Failed to compile")
+            sys.exit(1)
+        
+        fd = open(filename, "rb")
+        buf = fd.read()
+        fd.close()
+        return buf
+```
+
+
 ## Pwntools
 
 Pwntools allows you to create shellcode manually and also provides some commonly used functions like `sh` or `read` in the `shellcraft` module.
@@ -32,6 +50,8 @@ shellcode = asm('lea rdi, [rip]')
 shellcode += shellcraft.mov("r10", "rax")
 shellcode += shellcraft.read('rax', 'rsp', 48) # fd, buf, numBytes
 ```
+
+To disassemble it, use `disasm`.
 
 Run the shellcode with
 ```
