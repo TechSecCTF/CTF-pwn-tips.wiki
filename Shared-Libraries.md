@@ -111,4 +111,6 @@ binsh = base + next(libc.search('/bin/sh\x00'))
 
 # Identifying libc from leaked addresses on a remote server
 
-Use libcdb.com: http://libcdb.com/
+Use https://libc.blukat.me
+
+Alternatives: libcdb.com, https://github.com/niklasb/libc-database
