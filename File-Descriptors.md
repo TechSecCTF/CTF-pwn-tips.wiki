@@ -20,13 +20,13 @@ When you call `close` with a file descriptor, it removes the mapping from the ta
 
 CTF challenges are usually run as [xinetd](https://en.wikipedia.org/wiki/Xinetd) services that connect stdin and stdout with the socket so that the challenge can be accessed via netcat. For these pwnables, executing `system` will launch `/bin/sh` and allow you to pop a shell.
 
-However, in some pwnables, the binary itself connects to a socket. For these, if you open system, you'll successfully launch a shell, but the shell will live on the server, and you won't be able to send it commands. If however, you first `dup2(socket, stdin)` and `dup2(socket, stdout)`, `/bin/sh` will interact with the socket instead of stdin and stdout, and `system` will do what you want. 
+However, in some pwnables, the binary itself connects to a socket. For these, if you open system, you'll successfully launch a shell, but the shell will live on the server, and you won't be able to send it commands. If however, you first `dup2(socket, stdin)` and `dup2(socket, stdout)`, `/bin/sh` will interact with the socket instead of stdin and stdout, and `system` [will do what you want](https://poning.me/2016/09/29/tutorial/). 
 
 # What to do if stdin and stdout are closed
 
 Suppose the program closes stdin and stdout before you can carry out your exploit. One thing you can do if you can make system calls is to open a socket to your local machine. This requires a machine with a public ip address and a fair number of ROP gadgets.
 
-What if you can't do that? Well if you are running the process yourself instead of connecting via netcat, you can instead `open` the special file `/dev/tty` which connects to the terminal you're in. If instead you are talking via nc, you can connect to the pseudoterminal at `/dev/pts/?`
+What if you can't do that? Well if you are running the process yourself instead of connecting via netcat, you can instead `open` the special file `/dev/tty` which connects to the terminal you're in. If instead you are talking via nc, you can [connect to the pseudoterminal](https://lordidiot.github.io/2018-09-03/tokyowesterns-ctf-2018-load-pwn/) at `/dev/pts/?`
 
 
  
