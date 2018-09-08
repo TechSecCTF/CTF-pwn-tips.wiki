@@ -2,7 +2,7 @@ File Descriptors are handles that are used to read and write to files. Of course
 
 The file descriptors are just non-negative integers that map to the relevant file via the process's file descriptor table (maintained by the kernel). This table also keeps track of if you're allowed to read or write from the file. 
 
-# Standard <blah>
+# Standard *blah*
 
 There are three standard file descriptors open at the start of any unix process: standard input, standard output, and standard error, with the corresponding integer values of 0, 1, and 2 respectively. 
 
