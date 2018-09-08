@@ -68,8 +68,8 @@ Most compilers turn on stack canaries by default. In order to compile a binary w
 
 ASLR stands for Address Space Layout Randomization. It does exactly what it says it does: it randomizes the layout of the process's address space. Generally, the last word and first byte of an address will remain the same (although this various from platform to platform). Also, not all parts of the address space will be randomized:
 
-
-| -------------- | --- |
+| Section        | ? |
+| -------------- | ----------- |
 | Stack          | yes |
 | Heap           | yes |
 | Text           | no  |
