@@ -39,3 +39,14 @@ contex.log_level = "debug"
 
 * In GDB, you can run a python script and send input to stdin with `r < <(./payload.py)`
 
+* To construct a payload that has specific values at certain offsets, use the pwntools `fit` function:
+
+```python
+>>> from pwn import *
+>>> fit({
+...     0x8  : 1234,
+...     0x16 : 'HELLO',
+...     }, filler='A', length = 0x24)
+'AAAAAAAA\xd2\x04\x00\x00AAAAAAAAAAHELLOAAAAAAAAA'
+```
+
