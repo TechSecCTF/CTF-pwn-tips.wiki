@@ -1,26 +1,60 @@
-This is the best resource out there for heap exploits: https://heap-exploitation.dhavalkapil.com/. 
+## Heap layout
+
+This is the best resource out there for learning about heap: https://heap-exploitation.dhavalkapil.com/.
+Nice bin diagrams at https://sploitfun.wordpress.com/2015/02/10/understanding-glibc-malloc/.
+`uaf.io` has some of the best CTF chal heap tutorials http://uaf.io/exploitation/2017/03/19/0ctf-Quals-2017-BabyHeap2017.html
+`malloc_chunk` diagrams at http://etutorials.org/Networking/network+security+assessment/Chapter+13.+Application-Level+Risks/13.5+Heap+Overflows/
+
+`malloc_state` diagram: http://uaf.io/assets/malloc_state.png
+
+## Advice
+Know where all the mallocs and frees are! Do I control sizes passed to malloc? Are there size restrictions? How do I trigger mallocs and frees?
 
 ## Tooling
 
-PwnGDB's angelheap is pretty nice for heap tracing/debugging.
-https://github.com/scwuaptx/Pwngdb
+Use angelboy's [angelheap](https://github.com/scwuaptx/Pwngdb/tree/master/angelheap) for heap commands
+`heapinfo`, `parseheap`, `tracemalloc on`, etc.
 
-I also use voltron memory view to get a live view of the heap region, if I know where it's located.
+I also use voltron memory view to get a live view of the heap region.
 
 ```
-voltron view memory --address 0x804b410 -w 2
+voltron view memory --address <heapaddr> -w 2
 ```
+
+## Leak targets
+Leak a libc address and a heap address (two birds with one stone!) by printing contents of a free unsorted bin chunk (flink and blink pointers). Assumes you have overlapping chunks somehow.
 
 ## Overwrite targets
 
 *  `malloc_hook`
-First, find the `main_arena` address; then `malloc_hook` should be right before that.
+First, find the `main_arena` address; then `malloc_hook` is `&main_arena-0x16`
 
 The next time `malloc` is called, the overwritten hook will be run.
+* `top_chunk`
+Change the location that malloc serves chunks from.
+
+
+## Attack vectors
+If you have fastbins, try to use **fastbin attack** to overwrite a `fd` ptr of a chunk.
+
+Fastbin attacks -> **Allow you to allocate a malloc chunk ANYWHERE**.
+Allocate a chunk over the stack? Overwrite return address, bypass canary.
+Allocate a chunk over libc? Overwrite `malloc_hook` or `top_chunk`.
+
+Only restriction is that the `size` of fastbin chunk must be a valid fastbin size. This is ok because fastbin sizes are everywhere in memory, `0x7f` for libc/stack addresses and `0x55` for code/heap addresses.
+
+If you have smallbins/unsorted bins, try to get **overlapping chunks** -> leak + write heap data.
+
+### Overlapping chunks
+What can you overwrite `size` and `prev_size` fields with? Just a null byte is enough, see House of Einherjar.
+
+## Heap massaging/heap feng shui
+
+Allocate a sequence of chunks at beginning of exploit so you have space to work with.
+
+Allocate a small chunk at the end, to prevent accidental consolidations with top chunk.
 
 ## Finding main arena
-To get the main arena offset in libc (disclaimer: Not too sure how reliable this is)
-https://github.com/Escapingbug/get_main_arena
 
 In GDB:
 
