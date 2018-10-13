@@ -1,8 +1,11 @@
 ## Heap layout
 
 This is the best resource out there for learning about heap: https://heap-exploitation.dhavalkapil.com/.
+
 Nice bin diagrams at https://sploitfun.wordpress.com/2015/02/10/understanding-glibc-malloc/.
+
 `uaf.io` has some of the best CTF chal heap tutorials http://uaf.io/exploitation/2017/03/19/0ctf-Quals-2017-BabyHeap2017.html
+
 `malloc_chunk` diagrams at http://etutorials.org/Networking/network+security+assessment/Chapter+13.+Application-Level+Risks/13.5+Heap+Overflows/
 
 `malloc_state` diagram: http://uaf.io/assets/malloc_state.png
