@@ -90,4 +90,6 @@ You can turn PIE on by passing the `-fPIE` flag to gcc.
 
 NX mitigates shellcode, ASLR and PIE mitigate ROP, and RELRO, which stands for "Relocation Read Only" mitigates the underrated [GOT Overwrite attack](https://github.com/TechSecCTF/pwn_challs/blob/master/got/passcode/exploit.py). It comes in two flavors. Partial RELRO, marks the non-PLT GOT as read-only and does a couple other things, but is mostly useless. Full RELRO actually marks the GOT for the PLT as read-only (forcing the linker to fully populate the GOT before the program begins execution), and basically prevents a GOT overwrite.
 
+You can read more about the PLT and GOT [here](https://systemoverlord.com/2017/03/19/got-and-plt-for-pwning.html).
+
 You can turn on full RELRO with `-Wl,-z,relro,-z,now` and partial RELRO with `gcc -Wl,-z,relro`.
