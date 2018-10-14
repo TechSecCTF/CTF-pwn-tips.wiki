@@ -51,6 +51,8 @@ If you have smallbins/unsorted bins, try to get **overlapping chunks** -> leak +
 ### Overlapping chunks
 What can you overwrite `size` and `prev_size` fields with? Just a null byte is enough, see House of Einherjar.
 
+You can also forge a fake chunks on the heap 'out of thin air', by writing fake `size` and `prev_size` as user data. You can use these to satisfy security checks or trigger consolidations, etc.
+
 ## Heap massaging/heap feng shui
 
 Allocate a sequence of chunks at beginning of exploit so you have space to work with.
@@ -58,7 +60,7 @@ Allocate a sequence of chunks at beginning of exploit so you have space to work 
 Allocate a small chunk at the end, to prevent accidental consolidations with top chunk.
 
 ### Bypassing security checks
-When you encounter one, [look it up](https://heap-exploitation.dhavalkapil.com/diving_into_glibc_heap/security_checks.html) to see why it triggered and when. Then, go back and fix the constraint. You can try testing on a malloc playground instead of the challenge binary to figure out how to bypass the check. 
+When you encounter one, [look it up](https://heap-exploitation.dhavalkapil.com/diving_into_glibc_heap/security_checks.html) to see why it triggered and when. Then, go back and fix the constraint. You can try testing on a malloc playground instead of the challenge binary to figure out how to bypass the check.
 
 ## Finding main arena
 

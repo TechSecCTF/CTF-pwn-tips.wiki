@@ -30,6 +30,7 @@ payload = fit({
 
 **DO:** **Number each chunk that you create for heap sploits**'
 Also, add in comment the expected state of the heap before/after each op. Like, where the chunk is served from, what bin it will be placed into, etc.
+
 ```py
 alloc(0x10) # idx 0, 0x20 fastbin-size
 alloc(0x20) # idx 1 0x30 fastbin-size
