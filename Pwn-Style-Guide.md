@@ -28,15 +28,16 @@ payload = fit({
 
 **DO:** Number and explain each step of exploit in comments.
 
-**DO:** **Number each chunk that you create for heap sploits**
+**DO:** **Number each chunk that you create for heap sploits**'
+Also, add in comment the expected state of the heap before/after each op. Like, where the chunk is served from, what bin it will be placed into, etc.
 ```py
-alloc(10) # idx 0
-alloc(20) # idx 1
-alloc(10) # idx 2
+alloc(0x10) # idx 0, 0x20 fastbin-size
+alloc(0x20) # idx 1 0x30 fastbin-size
+alloc(0x10) # idx 2
 
 update(1, "AAAAAA")
 
-delete(2)
+delete(2) # added to empty 0x30 fastbin
 ```
 
 **DO:** Use [`one_gadget`](https://github.com/david942j/one_gadget)
