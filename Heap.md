@@ -11,8 +11,8 @@ Nice bin diagrams at https://sploitfun.wordpress.com/2015/02/10/understanding-gl
 `malloc_state` diagram: http://uaf.io/assets/malloc_state.png
 
 ## Advice
-Know where all the mallocs and frees are! Do I control sizes passed to malloc? Are there size restrictions? How do I trigger mallocs and frees?
-
+* Know where all the mallocs and frees are! Do I control sizes passed to malloc? Are there size restrictions? How do I trigger mallocs and frees?
+*
 ## Tooling
 
 Use angelboy's [angelheap](https://github.com/scwuaptx/Pwngdb/tree/master/angelheap) for heap commands
@@ -56,6 +56,9 @@ What can you overwrite `size` and `prev_size` fields with? Just a null byte is e
 Allocate a sequence of chunks at beginning of exploit so you have space to work with.
 
 Allocate a small chunk at the end, to prevent accidental consolidations with top chunk.
+
+### Bypassing security checks
+When you encounter one, [look it up](https://heap-exploitation.dhavalkapil.com/diving_into_glibc_heap/security_checks.html) to see why it triggered and when. Then, go back and fix the constraint. You can try testing on a malloc playground instead of the challenge binary to figure out how to bypass the check. 
 
 ## Finding main arena
 
