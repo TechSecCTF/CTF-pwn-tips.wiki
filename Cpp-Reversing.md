@@ -2,6 +2,7 @@ Most of this requires IDA Pro + Hex-Rays.
 
 https://blog.0xbadc0de.be/archives/67
 https://alschwalm.com/blog/static/2016/12/17/reversing-c-virtual-functions/
+https://alschwalm.com/blog/static/2017/01/24/reversing-c-virtual-functions-part-2-2/
 
 You need to do more work depending on whether your binary is stripped or not.
 
@@ -10,7 +11,7 @@ The basic concepts are as follows:
 
 With the parent classes first. Each parent class will have a `vtable`, containing function pointers. Next are the member variables for the parent class, and then the member variables for the subclass.
 
-you can create structs in IDA in the Structs Subview (`Subviews -> Structs`). The shortcut is `Shift-F9`.
+You can create structs in IDA in the Structs Subview (`Subviews -> Structs`). The shortcut is `Shift-F9`.
 
 When creating structs for C++ classes in IDA, the first member will be a vtable ptr, and the next will be the parent's member variables.
 
