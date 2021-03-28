@@ -39,6 +39,16 @@ The `libc` on your computer is gonna be very different from the libc on my compu
 LD_PRELOAD=/path/to/my/malloc.so /bin/ls
 ```
 
+To debug the binary in gdb with a specified library, you can do:
+
+```
+gdb> set exec-wrapper env 'LD_PRELOAD=/path/to/sobject/yourobject.so'
+gdb> file /path/to/binary/yourbin
+gdb> r
+```
+
+The `exec-wrapper` ensures that the linked library is used only for the binary in question, and not [bash or gdb itself](http://truthbk.github.io/gdb-ld_preload-and-libc/). 
+
 ## Finding ROP gadgets in shared libraries
 
 Simply use ROPGadget as you'd do normally:
