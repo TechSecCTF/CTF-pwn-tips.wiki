@@ -33,7 +33,7 @@ In most cases we're interested in the one that is called `libc` (`libc.so.6` in 
 
 ## Running a binary with a custom shared library (aka the `LD_PRELOAD` trick)
 
-The `libc` on your computer is gonna be very different from the libc on my computer. So, if there's a CTF challenge where the binary is running on some remote machine, you need to craft your artisanal ROP-chain using the `libc` on the remote machine, not your machine. In these cases, the organizers will provide `libc` along with the vulnerable binary itself. (If they don't, that's a strong indication that the solution involves shellcode, and not ROP). To run the binary with this custom libc, use the `LD_PRELOAD` trick:
+The `libc` on your computer is gonna be very different from the libc on my computer. So, if there's a CTF challenge where the binary is running on some remote machine, you need to craft your artisanal ROP-chain using the `libc` on the remote machine, not your machine. In these cases, the organizers will provide `libc` along with the vulnerable binary itself. (If they don't, that's a strong indication that the solution involves shellcode, and not ROP). To run the binary with this custom libc, you might need to patch your executable to use the correct dynamic linker (you can use [change-ld.py](https://github.com/TechSecCTF/CTF-pwn-tips/blob/master/change-ld.py) to do this along with the corresponding ld file in [glibc_versions](https://github.com/TechSecCTF/CTF-pwn-tips/tree/master/glibc_versions)). After patching, you can use `LD_PRELOAD` to specify the libc file:
 
 ```
 LD_PRELOAD=/path/to/my/malloc.so /bin/ls
