@@ -262,6 +262,8 @@ $12 = 0x7fffffffe230
 
 This [manual](https://www.gnu.org/software/libc/manual/html_node/Program-Arguments.html) explains details about `environ`.
 
+See [this blogpost](https://nickgregory.me/security/2019/04/06/pivoting-around-memory/) for other ways to leak addresses from various spaces.
+
 ## Fork problem in gdb
 
 When you use **gdb** to debug a binary with `fork()` function, you can use the following command to determine which process to follow (default is child):
