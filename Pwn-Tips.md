@@ -374,7 +374,7 @@ E.g.
 * Have libc base address
 * Write to arbitrary address
 * The program uses `malloc`, `free` or `realloc`.
-* glibc version is [earlier](Note that malloc hooks are [disabled](https://developers.redhat.com/articles/2021/08/25/securing-malloc-glibc-why-malloc-hooks-had-go) starting from glibc 2.34.) than 2.34
+* glibc version is [earlier](https://developers.redhat.com/articles/2021/08/25/securing-malloc-glibc-why-malloc-hooks-had-go) than 2.34
 
 From manual:
 
