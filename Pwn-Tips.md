@@ -374,8 +374,9 @@ E.g.
 * Have libc base address
 * Write to arbitrary address
 * The program uses `malloc`, `free` or `realloc`.
+* glibc version is [earlier](Note that malloc hooks are [disabled](https://developers.redhat.com/articles/2021/08/25/securing-malloc-glibc-why-malloc-hooks-had-go) starting from glibc 2.34.) than 2.34
 
-By manual:
+From manual:
 
 > The GNU C Library lets you modify the behavior of `malloc`, `realloc`, and `free` by specifying appropriate hook functions. You can use these hooks to help you debug programs that use dynamic memory allocation, for example.
 
