@@ -32,7 +32,7 @@ Leak a libc address and a heap address (two birds with one stone!) by printing c
 *  `malloc_hook`
 First, find the `main_arena` address; then `malloc_hook` is `&main_arena-0x16`
 
-The next time `malloc` is called, the overwritten hook will be run.
+The next time `malloc` is called, the overwritten hook will be run. Note that malloc hooks are [disabled](https://developers.redhat.com/articles/2021/08/25/securing-malloc-glibc-why-malloc-hooks-had-go) starting from glibc 2.34.
 * `top_chunk`
 Change the location that malloc serves chunks from.
 
