@@ -50,3 +50,7 @@ contex.log_level = "debug"
 'AAAAAAAA\xd2\x04\x00\x00AAAAAAAAAAHELLOAAAAAAAAA'
 ```
 
+# GDP / pwndbg
+
+* To find a string in memory use `search "asdf"` in pwndbg
+* To dump some bytes in memory to binary file do `dump binary memory dump.bin buf buf+100`
